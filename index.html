@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Gradient Video Player</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* MOVING GRADIENT BACKGROUND */
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+      -45deg,
+      #ff416c,
+      #ff4b2b,
+      #667eea,
+      #764ba2
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  }
+
+  video {
+    width: 100%;
+    display: block;
+  }
+
+  /* PLAY BUTTON */
+  .play-btn {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: none;
+    font-size: 34px;
+    cursor: pointer;
+    color: white;
+
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    box-shadow: 0 0 25px rgba(79, 172, 254, 0.9);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(79, 172, 254, 1);
+  }
+
+  .play-btn:active {
+    transform: scale(0.9);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="video-container">
+  <video id="video">
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <button class="play-btn" id="playBtn">▶</button>
+</div>
+
+<script>
+  const video = document.getElementById("video");
+  const playBtn = document.getElementById("playBtn");
+
+  playBtn.addEventListener("click", () => {
+    video.play();
+    playBtn.style.display = "none";
+  });
+
+  video.addEventListener("pause", () => {
+    playBtn.style.display = "block";
+  });
+
+  video.addEventListener("ended", () => {
+    playBtn.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
